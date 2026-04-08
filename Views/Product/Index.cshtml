@@ -1,0 +1,142 @@
+@model IEnumerable<ProductViewModel>
+
+@{
+    ViewData["Title"] = "Shop";
+
+    var filterGroups = new[]
+    {
+        new { Title = "Stock status", Items = new[] { "In stock", "Low stock", "Out of stock" } },
+        new { Title = "Price range", Items = new[] { "Under $25", "$25-$50", "$50+" } },
+        new { Title = "Inventory", Items = new[] { "1-10 units", "11-25 units", "25+ units" } },
+        new { Title = "Catalog", Items = new[] { "New items", "Popular", "Editor picks" } }
+    };
+
+    var ratings = new[] { "★★★★★", "★★★★☆", "★★★☆☆" };
+
+    var products = Model
+        .Select(p => new
+        {
+            Product = p,
+            Accent = p.StockQuantity > 10 ? "#dce8f2" : p.StockQuantity > 0 ? "#f2eee7" : "#e5e1dc",
+            Badge = p.StockQuantity == 0 ? "Out of stock" : p.StockQuantity < 5 ? "Low stock" : "In stock",
+            Tag = "SKU " + p.SKU,
+            Category = p.StockQuantity > 0 ? "Available item" : "Unavailable item",
+            PreviousPrice = (p.Price * 1.2m).ToString("C")
+        })
+        .ToList();
+}
+
+<section class="shop-page-section">
+    <div class="shell-container">
+        <div class="shop-page-header">
+            <div>
+                <span class="section-label">Product catalog</span>
+                <h1>Discover polished staples with an editorial shop layout.</h1>
+            </div>
+            <p>Browse and manage your real database products with the same storefront visual style.</p>
+        </div>
+
+        <div class="shop-layout">
+            <aside class="shop-sidebar">
+                <div class="shop-filter-card">
+                    <div class="shop-filter-header">
+                        <span class="section-label">Filters</span>
+                        <a href="#products-grid">Clear all</a>
+                    </div>
+
+                    @foreach (var group in filterGroups)
+                    {
+                        <div class="filter-group">
+                            <h2>@group.Title</h2>
+                            <div class="filter-list">
+                                @foreach (var item in group.Items)
+                                {
+                                    <label class="filter-option">
+                                        <input type="checkbox" />
+                                        <span>@item</span>
+                                    </label>
+                                }
+                            </div>
+                        </div>
+                    }
+
+                    <div class="filter-group">
+                        <h2>Rating</h2>
+                        <div class="filter-list">
+                            @foreach (var rating in ratings)
+                            {
+                                <label class="filter-option rating-option">
+                                    <input type="radio" name="rating" />
+                                    <span>@rating</span>
+                                </label>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="shop-main-content">
+                <div class="shop-toolbar">
+                    <div class="toolbar-chips">
+                        <span class="toolbar-chip active">All products</span>
+                        <span class="toolbar-chip">List view</span>
+                        <span class="toolbar-chip active-soft">Grid view</span>
+                    </div>
+                    <div class="toolbar-summary">
+                        <span>Showing @Model.Count() products</span>
+                        <a asp-action="Create" class="product-action">Add product</a>
+                    </div>
+                </div>
+
+                <div class="shop-product-grid" id="products-grid">
+                    @if (products.Any())
+                    {
+                        @foreach (var item in products)
+                        {
+                            <article class="product-card shop-product-card" style="--product-accent: @item.Accent;">
+                                <div class="shop-product-top">
+                                    <span class="product-badge">@item.Badge</span>
+                                    <span class="shop-product-tag">@item.Tag</span>
+                                </div>
+                                <div class="product-media shop-product-media">
+                                    <span>@item.Product.StockQuantity units</span>
+                                </div>
+                                <div class="product-content">
+                                    <div>
+                                        <p class="product-category">@item.Category</p>
+                                        <h3>@item.Product.Name</h3>
+                                        <p>@(string.IsNullOrWhiteSpace(item.Product.Description) ? "No description yet." :
+                                                                                                                                                                                                                    item.Product.Description)</p>
+                                        </div>
+                                        <div class="product-meta">
+                                            <div class="product-price">
+                                                <strong>@item.Product.Price.ToString("C")</strong>
+                                                <span>@item.PreviousPrice</span>
+                                            </div>
+                                            <div class="product-actions">
+                                                <a asp-action="Details" asp-route-id="@item.Product.Id"
+                                                   class="product-secondary-action">Details</a>
+                                                <a asp-action="Edit" asp-route-id="@item.Product.Id" class="product-action">Edit</a>
+                                                <a asp-action="Delete" asp-route-id="@item.Product.Id"
+                                                   class="product-danger-action">Delete</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                            }
+                        }
+                    else
+                        {
+                            <div class="product-panel full-width">
+                                <span class="section-label">No products yet</span>
+                                <h1>Add your first product to populate the catalog.</h1>
+                                <p>Use create to insert product.</p>
+                                <div class="product-form-actions">
+                                    <a asp-action="Create" class="product-action">Create product</a>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </section>

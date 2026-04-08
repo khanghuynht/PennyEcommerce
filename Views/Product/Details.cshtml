@@ -1,0 +1,50 @@
+@model Product
+
+@{
+    ViewData["Title"] = "Product details";
+}
+
+<section class="shop-page-section">
+    <div class="shell-container">
+        <div class="shop-page-header">
+            <div>
+                <span class="section-label">Product details</span>
+                <h1>@Model.ProductName</h1>
+            </div>
+            <div class="product-actions">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="product-action">Edit</a>
+                <a asp-action="Index" class="btn-linkish">Back to products</a>
+            </div>
+        </div>
+
+        <div class="product-detail-card">
+            <div class="product-detail-list">
+                <div class="detail-row">
+                    <span>Product ID</span>
+                    <strong>@Model.Id</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Product name</span>
+                    <strong>@Model.ProductName</strong>
+                </div>
+                <div class="detail-row">
+                    <span>SKU</span>
+                    <strong>@Model.SKU</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Price</span>
+                    <strong>@Model.Price.ToString("C")</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Stock quantity</span>
+                    <strong>@Model.StockQuantity</strong>
+                </div>
+                <div class="detail-row full-width">
+                    <span>Description</span>
+                    <strong>@(string.IsNullOrWhiteSpace(Model.Description) ? "No description provided" :
+                                                Model.Description)</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
