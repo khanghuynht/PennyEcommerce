@@ -106,7 +106,7 @@
                                         <p class="product-category">@item.Category</p>
                                         <h3>@item.Product.Name</h3>
                                         <p>@(string.IsNullOrWhiteSpace(item.Product.Description) ? "No description yet." :
-                                                                                                                                                                                                                    item.Product.Description)</p>
+                                                                                                                                                                                                                                                                                                                                                                                                    item.Product.Description)</p>
                                         </div>
                                         <div class="product-meta">
                                             <div class="product-price">
@@ -114,11 +114,14 @@
                                                 <span>@item.PreviousPrice</span>
                                             </div>
                                             <div class="product-actions">
-                                                <a asp-action="Details" asp-route-id="@item.Product.Id"
+                                                <a asp-controller="Product" asp-action="Details" asp-route-id="@item.Product.Id"
                                                    class="product-secondary-action">Details</a>
-                                                <a asp-action="Edit" asp-route-id="@item.Product.Id" class="product-action">Edit</a>
-                                                <a asp-action="Delete" asp-route-id="@item.Product.Id"
-                                                   class="product-danger-action">Delete</a>
+                                                <a asp-controller="Product" asp-action="Edit" asp-route-id="@item.Product.Id"
+                                                   class="product-action">Edit</a>
+                                                <form asp-controller="Product" asp-action="Delete" asp-route-id="@item.Product.Id"
+                                                      method="post" class="inline-delete-form">
+                                                    <button type="submit" class="product-danger-action">Delete</button>
+                                                </form>
                                             </div>
                                         </div>
                                     </div>

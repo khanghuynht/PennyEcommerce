@@ -1,4 +1,4 @@
-@model Product
+@model ProductViewModel
 
 @{
     ViewData["Title"] = "Product details";
@@ -9,11 +9,11 @@
         <div class="shop-page-header">
             <div>
                 <span class="section-label">Product details</span>
-                <h1>@Model.ProductName</h1>
+                <h1>@Model.Name</h1>
             </div>
             <div class="product-actions">
-                <a asp-action="Edit" asp-route-id="@Model.Id" class="product-action">Edit</a>
-                <a asp-action="Index" class="btn-linkish">Back to products</a>
+                <a asp-controller="Product" asp-action="Edit" asp-route-id="@Model.Id" class="product-action">Edit</a>
+                <a asp-controller="Product" asp-action="Index" class="btn-linkish">Back to products</a>
             </div>
         </div>
 
@@ -25,7 +25,7 @@
                 </div>
                 <div class="detail-row">
                     <span>Product name</span>
-                    <strong>@Model.ProductName</strong>
+                    <strong>@Model.Name</strong>
                 </div>
                 <div class="detail-row">
                     <span>SKU</span>
@@ -42,7 +42,7 @@
                 <div class="detail-row full-width">
                     <span>Description</span>
                     <strong>@(string.IsNullOrWhiteSpace(Model.Description) ? "No description provided" :
-                                                Model.Description)</strong>
+                                                                        Model.Description)</strong>
                     </div>
                 </div>
             </div>

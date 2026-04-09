@@ -1092,4 +1092,13 @@ input {
   .shop-pagination {
     flex-wrap: wrap;
   }
+
+  .inline-delete-form {
+    display: inline-flex;
+    margin: 0;
+  }
+
+  .inline-delete-form .product-danger-action {
+    cursor: pointer;
+  }
 }

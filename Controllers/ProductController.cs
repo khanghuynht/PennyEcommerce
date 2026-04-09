@@ -64,12 +64,23 @@ public class ProductController : Controller
     public IActionResult Details(int id)
     {
         var product = _context.Products.Find(id);
+
         if (product == null)
         {
             return NotFound();
         }
 
-        return View(product);
+        var viewModel = new ProductViewModel
+        {
+            Id = product.Id,
+            SKU = product.SKU,
+            Name = product.ProductName,
+            Price = product.Price,
+            StockQuantity = product.StockQuantity,
+            Description = product.Description
+        };
+
+        return View(viewModel);
     }
 
     [HttpGet]
@@ -139,7 +150,7 @@ public class ProductController : Controller
     }
 
 
-    [HttpGet, ActionName("Delete")]
+    [HttpPost]
     public IActionResult Delete(int id)
     {
         var product = _context.Products.Find(id);
